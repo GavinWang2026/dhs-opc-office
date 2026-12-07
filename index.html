@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>DHS OPC Office</title>
+    <meta name="description" content="DHS OPC Office — 基于 DeepSeek Bot 的 3D 一人公司办公室" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#0b1220" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="OPC Office" />
+    <link rel="apple-touch-icon" href="/icon.svg" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='8' width='56' height='48' rx='14' fill='%235B8CFF'/%3E%3Cpath d='M18 24h28M18 32h20M18 40h13' stroke='%23F2F6FF' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='48' cy='40' r='5' fill='%230B1220'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <div id="stage" class="stage"></div>
+      <div id="bubbleLayer" class="bubble-layer"></div>
+
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 44 44" fill="none">
+              <rect x="3" y="6" width="38" height="32" rx="9" fill="url(#g1)" />
+              <path d="M13 17.5h18M13 23h12M13 28.5h8" stroke="#EAF0FF" stroke-width="2.4" stroke-linecap="round" />
+              <circle cx="32.5" cy="28.5" r="3.4" fill="#0B1220" />
+              <circle cx="32.5" cy="28.5" r="1.5" fill="#8FB3FF" />
+              <defs>
+                <linearGradient id="g1" x1="3" y1="6" x2="41" y2="38" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#5B8CFF" />
+                  <stop offset="1" stop-color="#3557D6" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </span>
+          <div class="brand-text">
+            <strong>DHS OPC Office</strong>
+            <span>DeepSeek Harness · One Person Company</span>
+          </div>
+        </div>
+
+        <div class="floor-tabs" id="floorTabs"></div>
+
+        <div class="top-actions">
+          <span class="conn-badge" id="connBadge"><i></i>正在连接</span>
+          <button class="icon-btn" id="btnSound" title="声音开关">声音 开</button>
+          <button class="icon-btn" id="btnLight" title="光线：跟随本地时间">光线 自动</button>
+          <button class="icon-btn" id="btnPhoto" title="进入拍照模式">拍照</button>
+          <button class="icon-btn artifact-top-btn" id="btnArtifacts" title="查看 AI 同事生成的文件">产物<span class="artifact-count" id="artifactCount" hidden>0</span></button>
+          <button class="icon-btn" id="btnOverview" title="整层总览">总览</button>
+          <button class="icon-btn" id="btnHelp" title="操作说明">?</button>
+        </div>
+      </header>
+
+      <aside class="roster" id="roster">
+        <div class="roster-head">
+          <div>
+            <h2>团队成员</h2>
+            <p id="rosterSub">OPC 团队</p>
+          </div>
+          <span class="roster-count" id="rosterCount">0</span>
+        </div>
+        <div class="roster-list" id="rosterList"></div>
+        <div class="roster-foot">
+          <button class="ghost-btn" data-action="create" title="在 DeepSeek Bot 中创建 AI 同事和群聊">组建</button>
+          <button class="ghost-btn" data-action="meeting">开会</button>
+          <button class="ghost-btn" data-action="admin" title="管理团队名、成员与楼层">管理</button>
+          <button class="ghost-btn" data-action="board">展板</button>
+        </div>
+      </aside>
+
+      <div class="quickbar" id="quickbar">
+        <button class="quick-btn" data-action="tasks" title="给同事派活并跟进">
+          <span class="qi">✎</span><span>派活</span>
+        </button>
+        <button class="quick-btn" data-action="admin" title="管理团队成员、编辑资料或新建同事">
+          <span class="qi">众</span><span>团队</span>
+        </button>
+        <button class="quick-btn" data-action="meeting" title="走进会议室">
+          <span class="qi">▤</span><span>开会</span>
+        </button>
+        <button class="quick-btn" data-action="coffee" title="去咖啡室">
+          <span class="qi">☕</span><span>咖啡</span>
+        </button>
+        <button class="quick-btn" data-action="elevator" title="乘电梯换层">
+          <span class="qi">⇕</span><span>电梯</span>
+        </button>
+        <button class="quick-btn" data-action="board" title="查看群聊展板">
+          <span class="qi">▦</span><span>展板</span>
+        </button>
+        <button class="quick-btn" data-action="rotate" title="旋转镜头">
+          <span class="qi">⟳</span><span>转向</span>
+        </button>
+      </div>
+
+      <section class="chat-dock" id="chatDock">
+        <div class="chat-head">
+          <div class="chat-target">
+            <span class="pulse-dot"></span>
+            <div>
+              <strong id="chatTargetName">OPC 团队</strong>
+              <span id="chatTargetSub">群聊 · 所有同事都在</span>
+            </div>
+          </div>
+          <button class="chat-collapse" id="chatToggle" title="收起聊天">收起</button>
+        </div>
+        <div class="chat-log" id="chatLog"></div>
+        <div class="composer">
+          <textarea id="chatInput" rows="1" placeholder="说点什么，Enter 发送 · Shift+Enter 换行"></textarea>
+          <button id="sendBtn" class="send-btn" title="发送">发送</button>
+        </div>
+      </section>
+
+      <div class="joystick" id="joystick" aria-hidden="true"><span></span></div>
+      <div class="interact-hint" id="hint"></div>
+      <div class="meeting-banner" id="banner">
+        <span class="banner-dot"></span>
+        <span id="bannerText">会议进行中</span>
+        <button id="endMeeting">结束会议</button>
+      </div>
+
+      <div class="photo-bar" id="photoBar">
+        <span>拍照模式 · 拖拽调整角度后保存</span>
+        <button id="photoSave">保存照片</button>
+        <button id="photoExit">退出</button>
+      </div>
+
+      <div class="modal-root" id="modalRoot"></div>
+      <div class="toast-root" id="toastRoot"></div>
+      <div class="fade-layer" id="fade"></div>
+
+      <div class="start-screen" id="start">
+        <div class="start-card">
+          <div class="start-logo">
+            <svg viewBox="0 0 64 64" fill="none">
+              <rect x="4" y="8" width="56" height="48" rx="14" fill="url(#g2)" />
+              <path d="M18 24h28M18 32h20M18 40h13" stroke="#F2F6FF" stroke-width="3.2" stroke-linecap="round" />
+              <circle cx="48" cy="40" r="5.2" fill="#0B1220" />
+              <circle cx="48" cy="40" r="2.3" fill="#9CBBFF" />
+              <defs>
+                <linearGradient id="g2" x1="4" y1="8" x2="60" y2="56" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#6C97FF" />
+                  <stop offset="1" stop-color="#2E4EC4" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <p class="start-kicker">DEEPSEEK HARNESS · ONE PERSON COMPANY</p>
+          <h1>DHS OPC Office</h1>
+          <p class="start-desc">
+            把 DeepSeek Bot 的 AI 团队，放进一间可以走进去的 3D 办公室。<br />
+            有工位、会议长桌和咖啡室，也有真实运行的群聊协作。
+          </p>
+          <div class="start-status" id="startStatus"><i></i><span>正在检测本地 DeepSeek Bot…</span></div>
+          <div class="start-actions">
+            <button class="primary-btn" id="startLive" disabled>接入本地团队</button>
+            <button class="secondary-btn" id="startCreate" disabled>一键组建团队</button>
+            <button class="secondary-btn" id="startDemo">先逛演示办公室</button>
+          </div>
+          <details class="start-advanced">
+            <summary>连接设置</summary>
+            <label>
+              网关地址
+              <input id="gatewayUrl" type="text" value="/gw" spellcheck="false" />
+            </label>
+            <p>默认通过 Vite 代理访问 <code>127.0.0.1:7331</code> 上的 DS-Bot 本地网关。</p>
+          </details>
+          <p class="start-foot">底子来自开源 DeepSeek Bot（dsh-bots），上层是独立的 3D 办公游戏界面。</p>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

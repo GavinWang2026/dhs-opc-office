@@ -1,0 +1,18 @@
+node_modules/
+dist/
+.vite/
+.DS_Store
+*.log
+
+# Local secrets and environment overrides
+.env
+.env.*
+!.env.example
+
+# Local backups, chat exports and test output
+*.bak
+*.backup
+opc-backup-*.json
+test-results/
+playwright-report/
+coverage/

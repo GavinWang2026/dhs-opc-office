@@ -1,0 +1,19 @@
+{
+  "name": "DHS OPC Office",
+  "short_name": "OPC Office",
+  "description": "基于 DeepSeek Bot 的 3D 一人公司办公室",
+  "lang": "zh-CN",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#03060c",
+  "theme_color": "#0b1220",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

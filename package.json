@@ -1,0 +1,19 @@
+{
+  "name": "dhs-opc-office",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "DHS OPC Office — 基于 DeepSeek Bot 的 3D 一人公司办公室",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5188",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 5188",
+    "test": "node --test tests"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "vite": "^7.2.4"
+  }
+}
